@@ -1,4 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["local>NethServer/.github:ns8"]
+  "extends": ["local>NethServer/.github:ns8"],
+  "packageRules": [
+    {
+      "description": "ghcr.io gives no release timestamp: without this the PegaProx update stays pending forever",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/pegaprox/pegaprox"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    }
+  ]
 }
